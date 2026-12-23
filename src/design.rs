@@ -1429,6 +1429,8 @@ impl eframe::App for Luma {
     }
     fn update(&mut self, ctx: &Context, frame: &mut eframe::Frame) {
         theme::select(self.library.theme);
+        #[cfg(all(windows, target_arch = "x86_64"))]
+        self.updates.poll(ctx);
         self.sync_fullscreen(ctx, frame);
         if self.devices.poll() && self.devices.state.image_key != self.device_image_key {
             self.device_image_key = self.devices.state.image_key.clone();
@@ -1597,15 +1599,21 @@ impl eframe::App for Luma {
         if !dropped.is_empty() {
             self.import(dropped);
         }
-        if self.lyric_search_form.is_none() {
+        #[cfg(all(windows, target_arch = "x86_64"))]
+        let update_dialog_open = self.updates.dialog_open();
+        #[cfg(not(all(windows, target_arch = "x86_64")))]
+        let update_dialog_open = false;
+        if self.lyric_search_form.is_none() && !update_dialog_open {
             self.shortcuts(ctx);
         }
         if self.lyric_search_form.is_none()
+            && !update_dialog_open
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F11))
         {
             self.set_fullscreen(ctx, !self.fullscreen);
         }
         if self.lyric_search_form.is_none()
+            && !update_dialog_open
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
         {
             if self.fullscreen {
@@ -1791,6 +1799,8 @@ impl eframe::App for Luma {
         });
         self.lyric_search_ui(ctx);
         self.recognition_ui(ctx);
+        #[cfg(all(windows, target_arch = "x86_64"))]
+        self.updates.dialog(ctx);
     }
     fn on_exit(&mut self, gl: Option<&eframe::glow::Context>) {
         self.save();

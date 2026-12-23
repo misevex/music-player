@@ -258,6 +258,13 @@ impl Luma {
                 !ui.input(|i| i.viewport().maximized.unwrap_or(false)),
             ));
         }
+        #[cfg(all(windows, target_arch = "x86_64"))]
+        if !self.fullscreen && self.updates.available() {
+            let update = Rect::from_min_size(at(r, 175.0, 7.0), vec2(116.0, 25.0));
+            if ui.put(update, Button::new("Update available")).clicked() {
+                self.updates.show_details();
+            }
+        }
         let brand = Rect::from_min_size(at(r, 15.0, 2.0), vec2(154.0, 37.0));
         let response = ui.interact(brand, Id::new("go-home"), Sense::click());
         let hover = ui.ctx().animate_bool(response.id, response.hovered());
@@ -451,6 +458,11 @@ impl Luma {
                     let (content, _) =
                         ui.allocate_exact_size(vec2(content.width() - 12.0, 757.0), Sense::hover());
                     self.settings_cards(ui, content);
+                    #[cfg(all(windows, target_arch = "x86_64"))]
+                    ui.horizontal(|ui| {
+                        ui.add_space(16.0);
+                        self.updates.settings(ui);
+                    });
                 });
         });
     }

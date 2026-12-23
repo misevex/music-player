@@ -15,6 +15,8 @@ mod recognition;
 mod theme;
 mod translation;
 mod ui;
+#[cfg(all(windows, target_arch = "x86_64"))]
+mod updates;
 mod video;
 #[cfg(windows)]
 mod windows_identity;

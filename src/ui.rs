@@ -69,6 +69,8 @@ pub struct Luma {
     media_session: Option<Option<crate::media_session::Session>>,
     #[cfg(windows)]
     launch_requests: mpsc::Receiver<Vec<PathBuf>>,
+    #[cfg(all(windows, target_arch = "x86_64"))]
+    updates: crate::updates::Updates,
     audio: Audio,
     page: Page,
     search: String,
@@ -149,6 +151,8 @@ impl Luma {
             media_session: None,
             #[cfg(windows)]
             launch_requests,
+            #[cfg(all(windows, target_arch = "x86_64"))]
+            updates: crate::updates::Updates::default(),
             audio,
             page: Page::Home,
             search: String::new(),
