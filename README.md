@@ -26,6 +26,8 @@ These screenshots were captured from the Windows build with demo media.
 
 Keep `libmpv-2.dll` beside `Music Player.exe` and open the executable. To open files from Explorer, choose Music Player for the desired file formats in **Settings → Windows default apps**.
 
+Music Player checks GitHub Releases in the background. Open **Update available** for the release notes, or check manually in **Settings**. **Update and restart** downloads and verifies the Windows package before replacing the app files. The portable folder must be writable. If you have the original 1.0.0 build, download the refreshed 1.0.0 ZIP once to get the updater.
+
 ## Build from source
 
 Install Rust and the matching Windows linker. Place the playback DLL in `runtime/` as described in the [runtime notes](runtime/README.md).
